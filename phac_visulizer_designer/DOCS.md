@@ -43,6 +43,7 @@ log_level: info
 - This add-on does not replace the Lovelace card. It complements it with a dedicated visual designer.
 - The generated card still requires the `phac-visulizer-card` resource from the card repository.
 - Entity lists are loaded from the Home Assistant instance that hosts the add-on.
+- The add-on bundles its own frontend build pipeline inside the add-on directory so Home Assistant can build it directly from the add-on context.
 
 ## Troubleshooting
 

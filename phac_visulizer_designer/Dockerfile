@@ -1,4 +1,4 @@
-ARG BUILD_FROM
+ARG BUILD_FROM=ghcr.io/home-assistant/amd64-base:3.21
 FROM node:22-alpine AS frontend-builder
 
 WORKDIR /build/frontend
@@ -16,12 +16,12 @@ SHELL ["/bin/ash", "-o", "pipefail", "-c"]
 
 RUN apk add --no-cache python3 py3-pip
 
-COPY phac_visulizer_designer/requirements.txt /tmp/requirements.txt
+COPY requirements.txt /tmp/requirements.txt
 RUN pip3 install --no-cache-dir --break-system-packages -r /tmp/requirements.txt
 
-COPY --from=frontend-builder /build/phac_visulizer_designer/web /opt/phac-designer/web
-COPY phac_visulizer_designer/app /opt/phac-designer/app
-COPY phac_visulizer_designer/run.sh /run.sh
+COPY --from=frontend-builder /build/web /opt/phac-designer/web
+COPY app /opt/phac-designer/app
+COPY run.sh /run.sh
 
 RUN chmod a+x /run.sh
 

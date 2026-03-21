@@ -35,7 +35,7 @@ Direkter Link fuer Home Assistant:
 ## Entwicklung
 
 ```bash
-cd frontend
+cd phac_visulizer_designer/frontend
 npm ci
 npm run check
 npm run build

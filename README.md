@@ -42,7 +42,7 @@ Direct add-on repository link:
 ## Development
 
 ```bash
-cd frontend
+cd phac_visulizer_designer/frontend
 npm ci
 npm run check
 npm run build
