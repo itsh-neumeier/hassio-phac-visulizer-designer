@@ -1,6 +1,6 @@
 {
   "name": "phac-visulizer-designer-frontend",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "private": true,
   "description": "Ingress-ready frontend for the PHAC Visulizer Home Assistant add-on.",
   "type": "module",

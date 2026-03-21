@@ -21,24 +21,12 @@
         min-height: 100vh;
       }
 
-      phac-designer-app {
-        display: none;
-      }
-
-      body.ready phac-designer-app {
-        display: block;
-      }
-
       #bootstrap {
         display: grid;
         place-items: center;
         min-height: 100vh;
         padding: 24px;
         box-sizing: border-box;
-      }
-
-      body.ready #bootstrap {
-        display: none;
       }
 
       .boot-panel {
@@ -64,52 +52,6 @@
         white-space: pre-wrap;
       }
     </style>
-    <script>
-      (function () {
-        const showError = (error) => {
-          const detail = document.getElementById("bootstrap-detail");
-          const title = document.getElementById("bootstrap-title");
-          if (title) {
-            title.textContent = "PHAC Visulizer Designer could not start";
-          }
-          if (detail) {
-            detail.textContent =
-              error && typeof error === "object" && "stack" in error
-                ? String(error.stack)
-                : String(error);
-          }
-        };
-
-        const markReady = () => {
-          document.body.classList.add("ready");
-        };
-
-        window.addEventListener("error", (event) => {
-          showError(event.error || event.message || "Unknown frontend error.");
-        });
-
-        window.addEventListener("unhandledrejection", (event) => {
-          showError(event.reason || "Unhandled promise rejection.");
-        });
-
-        window.addEventListener("DOMContentLoaded", () => {
-          customElements
-            .whenDefined("phac-designer-app")
-            .then(() => {
-              requestAnimationFrame(markReady);
-            })
-            .catch(showError);
-
-          window.setTimeout(() => {
-            if (!document.body.classList.contains("ready")) {
-              showError(
-                "The designer frontend did not initialize. The details above should contain the browser-side error.",
-              );
-            }
-          }, 4000);
-        });
-      })();
-    </script>
   </head>
   <body>
     <div id="bootstrap">
@@ -118,7 +60,9 @@
           Loading PHAC Visulizer Designer...
         </div>
         <pre id="bootstrap-detail" class="boot-text">
-Initializing frontend bundle and Home Assistant bindings.</pre
+If this message stays visible, the browser-side designer bundle did not finish rendering.
+Please refresh once after updating the add-on.
+If it still stays visible, send this exact screen text back for the next fix.</pre
         >
       </div>
     </div>

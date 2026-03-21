@@ -352,6 +352,10 @@ export class PhacDesignerApp extends LitElement {
     super.disconnectedCallback();
   }
 
+  protected firstUpdated(): void {
+    document.getElementById("bootstrap")?.setAttribute("hidden", "");
+  }
+
   protected updated(): void {
     this.syncPreview();
   }
