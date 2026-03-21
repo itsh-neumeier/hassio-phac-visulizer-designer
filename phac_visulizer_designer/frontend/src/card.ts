@@ -69,6 +69,7 @@ export class PhacVisulizerCard extends LitElement {
       const message = error instanceof Error ? error.message : String(error);
       throw new Error(
         `${localize("configInvalid", config.language)}: ${message}`,
+        { cause: error },
       );
     }
   }
