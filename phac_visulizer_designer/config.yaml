@@ -1,5 +1,5 @@
 name: PHAC Visulizer Designer
-version: "0.1.2"
+version: "0.1.3"
 slug: phac_visulizer_designer
 description: >-
   Drag-and-drop SHK schematic designer for PHAC Visulizer, hosted inside Home Assistant via Ingress.

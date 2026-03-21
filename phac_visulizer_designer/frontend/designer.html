@@ -4,8 +4,124 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PHAC Visulizer Designer</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #0f1722;
+        color: #e8eef8;
+        font:
+          14px "Segoe UI Variable",
+          "Avenir Next",
+          sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+      }
+
+      phac-designer-app {
+        display: none;
+      }
+
+      body.ready phac-designer-app {
+        display: block;
+      }
+
+      #bootstrap {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+
+      body.ready #bootstrap {
+        display: none;
+      }
+
+      .boot-panel {
+        max-width: 720px;
+        width: min(100%, 720px);
+        padding: 20px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(11, 19, 31, 0.92);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.24);
+      }
+
+      .boot-title {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .boot-text {
+        margin: 0;
+        color: rgba(232, 238, 248, 0.82);
+        line-height: 1.5;
+        white-space: pre-wrap;
+      }
+    </style>
+    <script>
+      (function () {
+        const showError = (error) => {
+          const detail = document.getElementById("bootstrap-detail");
+          const title = document.getElementById("bootstrap-title");
+          if (title) {
+            title.textContent = "PHAC Visulizer Designer could not start";
+          }
+          if (detail) {
+            detail.textContent =
+              error && typeof error === "object" && "stack" in error
+                ? String(error.stack)
+                : String(error);
+          }
+        };
+
+        const markReady = () => {
+          document.body.classList.add("ready");
+        };
+
+        window.addEventListener("error", (event) => {
+          showError(event.error || event.message || "Unknown frontend error.");
+        });
+
+        window.addEventListener("unhandledrejection", (event) => {
+          showError(event.reason || "Unhandled promise rejection.");
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+          customElements
+            .whenDefined("phac-designer-app")
+            .then(() => {
+              requestAnimationFrame(markReady);
+            })
+            .catch(showError);
+
+          window.setTimeout(() => {
+            if (!document.body.classList.contains("ready")) {
+              showError(
+                "The designer frontend did not initialize. The details above should contain the browser-side error.",
+              );
+            }
+          }, 4000);
+        });
+      })();
+    </script>
   </head>
   <body>
+    <div id="bootstrap">
+      <div class="boot-panel">
+        <div id="bootstrap-title" class="boot-title">
+          Loading PHAC Visulizer Designer...
+        </div>
+        <pre id="bootstrap-detail" class="boot-text">
+Initializing frontend bundle and Home Assistant bindings.</pre
+        >
+      </div>
+    </div>
     <phac-designer-app></phac-designer-app>
     <script type="module" src="/src/designer.ts"></script>
   </body>
