@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-03-21
+
+### Added
+- Initial custom Home Assistant add-on repository for the PHAC Visulizer Designer.
+- Ingress-enabled add-on that serves the visual SHK designer directly inside Home Assistant.
+- Python API bridge that loads Home Assistant entities through the Supervisor token instead of browser-side long-lived tokens.
+- Dedicated frontend build pipeline with relative asset paths for Ingress compatibility.
+- GitHub Actions for CI and tagged release packaging.

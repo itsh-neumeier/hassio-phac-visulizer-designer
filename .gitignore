@@ -1,0 +1,8 @@
+frontend/node_modules/
+frontend/coverage/
+frontend/.vite/
+phac_visulizer_designer/web/
+phac_visulizer_designer/app/__pycache__/
+*.pyc
+*.log
+*.tgz
