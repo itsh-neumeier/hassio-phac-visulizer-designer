@@ -38,6 +38,6 @@ jobs:
           git archive --format=tar.gz --output "release/phac-visulizer-designer-addon-${VERSION}.tar.gz" HEAD repository.yaml README.md README.de.md CHANGELOG.md LICENSE phac_visulizer_designer
 
       - name: Publish release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: release/phac-visulizer-designer-addon-*.tar.gz
